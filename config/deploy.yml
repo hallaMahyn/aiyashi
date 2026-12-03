@@ -3,11 +3,11 @@ image: halladocker/aiyashi
 
 servers:
   web:
-    - 185.221.154.8
+    - 5.35.101.110
 
 proxy:
   ssl: false
-  host: 185.221.154.8
+  host: 5.35.101.110
   app_port: 3000
 
 registry:
@@ -41,7 +41,7 @@ builder:
 accessories:
   db:
     image: postgres:16
-    host: 185.221.154.8
+    host: 5.35.101.110
     port: "127.0.0.1:5432:5432"
     env:
       clear:

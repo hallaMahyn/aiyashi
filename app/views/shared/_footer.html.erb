@@ -7,7 +7,7 @@
           <div class="w-9 h-9 bg-primary-500 rounded-xl flex items-center justify-center">
             <span class="text-white font-display font-bold text-base">А</span>
           </div>
-          <span class="text-white font-display font-bold text-xl">Айаши</span>
+          <span class="text-white font-display font-bold text-xl">Аяши</span>
         </div>
         <p class="text-sm leading-relaxed">
           Медицинский туризм из России в Китай. Качественное лечение по доступным ценам.
@@ -18,12 +18,9 @@
       <div>
         <h3 class="text-white font-semibold mb-4">Услуги</h3>
         <ul class="space-y-2 text-sm">
-          <li><%= link_to "Стоматология", services_page_path(category: "dentistry"), class: "hover:text-primary-400 transition-colors" %></li>
-          <li><%= link_to "Офтальмология", services_page_path(category: "ophthalmology"), class: "hover:text-primary-400 transition-colors" %></li>
-          <li><%= link_to "Ортопедия", services_page_path(category: "orthopedics"), class: "hover:text-primary-400 transition-colors" %></li>
-          <li><%= link_to "Онкология", services_page_path(category: "oncology"), class: "hover:text-primary-400 transition-colors" %></li>
-          <li><%= link_to "Косметология", services_page_path(category: "cosmetic"), class: "hover:text-primary-400 transition-colors" %></li>
-          <li><%= link_to "Чекап", services_page_path(category: "checkup"), class: "hover:text-primary-400 transition-colors" %></li>
+          <% Service::CATEGORY_LABELS.each do |key, label| %>
+            <li><%= link_to label, services_page_path(category: key), class: "hover:text-primary-400 transition-colors" %></li>
+          <% end %>
         </ul>
       </div>
 
@@ -68,7 +65,7 @@
     </div>
 
     <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <p>&copy; <%= Time.current.year %> Айаши. Все права защищены.</p>
+      <p>&copy; <%= Time.current.year %> Аяши. Все права защищены.</p>
       <div class="flex items-center gap-4">
         <!-- WhatsApp -->
         <a href="https://wa.me/78005553535" class="text-slate-500 hover:text-green-400 transition-colors" aria-label="WhatsApp">
