@@ -20,6 +20,7 @@ env:
     RAILS_LOG_TO_STDOUT: "1"
     RAILS_SERVE_STATIC_FILES: "1"
     RAILS_FORCE_SSL: "false"
+    SHOW_TEXT_LABELS: "1"   # ВРЕМЕННО: метки текстов для редактора — удалить строку, чтобы выключить
     DB_HOST: aiyashi-db
     DB_NAME: aiyashi_production
     DB_USERNAME: aiyashi

@@ -1,7 +1,7 @@
 <% content_for :title, "Услуги и цены" %>
 
 <!-- Page hero -->
-<section class="bg-slate-50 border-b border-gray-200 py-10">
+<section data-text-block="ЦЕНЫ-ЗАГОЛОВОК" class="bg-slate-50 border-b border-gray-200 py-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <nav class="text-sm text-gray-400 mb-3">
       <%= link_to "Главная", root_path, class: "hover:text-primary-600 transition-colors" %>
@@ -23,7 +23,7 @@
   <div class="flex flex-col md:flex-row gap-8 md:items-start">
 
     <!-- Sidebar: category navigation -->
-    <aside class="hidden md:block w-64 flex-shrink-0">
+    <aside data-text-block="ЦЕНЫ-КАТЕГОРИИ" data-text-db class="hidden md:block w-64 flex-shrink-0">
       <div class="bg-white border border-gray-200 rounded-lg overflow-hidden sticky top-24">
         <% Service::CATEGORIES.each do |cat| %>
           <%= link_to services_page_path(category: cat),
@@ -41,7 +41,7 @@
     </aside>
 
     <!-- Mobile: horizontal category tabs -->
-    <div class="md:hidden w-full mb-6 -mt-2">
+    <div data-text-block="ЦЕНЫ-КАТЕГОРИИ-МОБ" data-text-db class="md:hidden w-full mb-6 -mt-2">
       <div class="flex flex-wrap gap-2">
         <%= link_to "Все", services_page_path,
               class: "flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition-colors #{@selected_category.blank? ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-300 text-gray-600 hover:border-primary-400 hover:text-primary-600'}" %>
@@ -53,7 +53,7 @@
     </div>
 
     <!-- Main content: service rows grouped by category -->
-    <main class="flex-1 min-w-0">
+    <main data-text-block="ЦЕНЫ-СПИСОК" data-text-db class="flex-1 min-w-0">
       <% if @services_by_category.any? %>
         <% @services_by_category.each do |category, services| %>
           <div class="mb-10">

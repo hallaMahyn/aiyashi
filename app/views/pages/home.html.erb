@@ -1,7 +1,7 @@
 <% content_for :title, "Медицинский туризм в Китай" %>
 
 <!-- Hero Section -->
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background:#0a0d18">
+<section data-text-block="ГЛАВНАЯ-ПЕРВЫЙ-ЭКРАН" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background:#0a0d18">
 
   <!-- Deep gradient base — dark navy with crimson/gold corners -->
   <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 80% at 90% 10%, rgba(160,20,20,0.35) 0%, transparent 55%), radial-gradient(ellipse 60% 70% at 10% 90%, rgba(155,105,10,0.28) 0%, transparent 55%), radial-gradient(ellipse 80% 80% at 50% 50%, rgba(10,15,30,0.9) 30%, transparent 100%)"></div>
@@ -175,14 +175,14 @@
 
 <!-- Services Preview -->
 <% if @featured_services.any? %>
-<section id="services" class="py-20 bg-white">
+<section data-text-block="ГЛАВНАЯ-УСЛУГИ" id="services" class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
       <h2 class="section-title">Наши услуги</h2>
       <p class="section-subtitle mx-auto text-center">Стоматологические услуги по доступным ценам</p>
     </div>
 
-    <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+    <div data-text-block="ГЛАВНАЯ-УСЛУГИ-СПИСОК" data-text-db class="bg-white border border-gray-200 rounded-xl overflow-hidden">
       <% @featured_services.each_with_index do |service, i| %>
         <div class="flex items-center gap-4 px-6 py-4 <%= i < @featured_services.size - 1 ? 'border-b border-gray-100' : '' %> hover:bg-gray-50 transition-colors">
           <div class="flex-1 min-w-0">
@@ -214,7 +214,7 @@
 <% end %>
 
 <!-- Why Us -->
-<section class="py-20 bg-slate-50">
+<section data-text-block="ГЛАВНАЯ-ПОЧЕМУ-МЫ" class="py-20 bg-slate-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <h2 class="section-title">Почему выбирают нас</h2>
@@ -245,7 +245,7 @@
 </section>
 
 <!-- How it works -->
-<section class="py-20 bg-white">
+<section data-text-block="ГЛАВНАЯ-КАК-ЭТО-РАБОТАЕТ" class="py-20 bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <h2 class="section-title">Как это работает</h2>
@@ -277,7 +277,7 @@
 </section>
 
 <!-- Testimonials -->
-<section class="py-20 bg-primary-50">
+<section data-text-block="ГЛАВНАЯ-ОТЗЫВЫ" class="py-20 bg-primary-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <h2 class="section-title">Отзывы пациентов</h2>
@@ -311,7 +311,7 @@
 </section>
 
 <!-- CTA Section with inline form -->
-<section class="py-20 bg-primary-500">
+<section data-text-block="ГЛАВНАЯ-ЗАЯВКА" class="py-20 bg-primary-500">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div class="text-white">

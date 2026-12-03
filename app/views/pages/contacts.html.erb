@@ -1,7 +1,7 @@
 <% content_for :title, "Контакты и заявка" %>
 
 <!-- Hero -->
-<section class="bg-primary-50 py-14">
+<section data-text-block="КОНТАКТЫ-ЗАГОЛОВОК" class="bg-primary-50 py-14">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h1 class="section-title mb-3">Связаться с нами</h1>
     <p class="section-subtitle">Оставьте заявку или задайте вопрос — мы ответим в течение 2 часов</p>
@@ -12,7 +12,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <!-- Contact info -->
-      <div>
+      <div data-text-block="КОНТАКТЫ-ИНФО">
         <h2 class="text-xl font-display font-semibold text-ink mb-6">Наши контакты</h2>
 
         <div class="space-y-4 mb-8">
@@ -78,7 +78,7 @@
       </div>
 
       <!-- Inquiry form -->
-      <div>
+      <div data-text-block="КОНТАКТЫ-ФОРМА">
         <h2 class="text-xl font-display font-semibold text-ink mb-6">Оставить заявку</h2>
 
         <%= form_with model: @inquiry, url: inquiries_path, class: "space-y-4" do |f| %>

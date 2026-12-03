@@ -1,0 +1,132 @@
+<%# ВРЕМЕННО: метки текстов для редактора. Включается ENV SHOW_TEXT_LABELS=1.
+    Чтобы убрать: удалить этот файл, строку render в layouts/application.html.erb
+    и (по желанию) атрибуты data-text-block / data-text-db во views. %>
+<style>
+  .tl-badge {
+    display: inline-block; vertical-align: middle; margin: 0 6px 0 0; padding: 1px 5px;
+    font: 600 10px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0; text-transform: none;
+    color: #1c2432; background: #fde047; border: 1px solid #ca8a04; border-radius: 4px;
+    cursor: copy; white-space: nowrap; font-style: normal; position: relative; z-index: 40;
+  }
+  .tl-badge.tl-db { background: #bfdbfe; border-color: #2563eb; }
+  .tl-badge.tl-copied { background: #86efac; border-color: #16a34a; }
+  .tl-block-badge { position: absolute; top: 2px; right: 2px; left: auto; margin: 0; font-size: 11px; z-index: 45; background: #f97316; border-color: #c2410c; color: #fff; }
+  [data-text-block] { outline: 1px dashed rgba(249,115,22,.6); outline-offset: -1px; }
+  html.tl-off .tl-badge, html.tl-off #tl-meta, html.tl-off #tl-panel .tl-hide-off { display: none !important; }
+  html.tl-off [data-text-block] { outline: none; }
+  @media (max-width: 640px) { .tl-badge { font-size: 9px; padding: 0 3px; white-space: normal; word-break: break-all; max-width: 100%; } #tl-meta { display: none; } }
+  #tl-panel {
+    position: fixed; right: 12px; bottom: 12px; z-index: 9999; max-width: min(420px, calc(100vw - 24px));
+    background: #1c2432; color: #fff; border-radius: 10px; padding: 10px 12px;
+    font: 12px/1.45 system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.3);
+  }
+  #tl-panel button { background: #fde047; color: #1c2432; border: 0; border-radius: 6px; padding: 4px 10px; font-weight: 600; cursor: pointer; }
+  #tl-meta { margin-top: 8px; border-top: 1px solid #334155; padding-top: 8px; }
+  #tl-meta div { margin-top: 4px; }
+  .tl-legend { color: #cbd5e1; margin-top: 6px; }
+  .tl-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+</style>
+
+<div id="tl-panel" data-turbo-permanent>
+  <button type="button" id="tl-toggle">Метки: вкл</button>
+  <span class="tl-hide-off" style="margin-left:6px;color:#cbd5e1">клик по метке — копировать код</span>
+  <div class="tl-legend tl-hide-off">
+    <i style="background:#fde047"></i>текст в коде&nbsp;&nbsp;
+    <i style="background:#bfdbfe"></i>из админки (Услуги)&nbsp;&nbsp;
+    <i style="background:#f97316"></i>блок
+  </div>
+  <div id="tl-meta"></div>
+</div>
+
+<script>
+(function () {
+  if (window.__tlInit) return; window.__tlInit = true;
+  var SKIP = { SCRIPT:1, STYLE:1, SVG:1, NOSCRIPT:1, OPTION:1, SELECT:1, TITLE:1 };
+
+  function hasOwnText(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling)
+      if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+    return false;
+  }
+
+  function badge(code, db, extra) {
+    var b = document.createElement("span");
+    b.className = "tl-badge" + (db ? " tl-db" : "") + (extra ? " " + extra : "");
+    b.textContent = code;
+    b.title = (db ? "Текст из админки (Услуги). " : "") + "Клик — скопировать код";
+    return b;
+  }
+
+  function label() {
+    document.querySelectorAll("[data-text-block]").forEach(function (block) {
+      if (block.dataset.tlDone) return; block.dataset.tlDone = "1";
+      var name = block.dataset.textBlock;
+      var db = block.hasAttribute("data-text-db");
+      var n = 0;
+      var head = badge(db ? name + " — из админки" : name, db, "tl-block-badge");
+      if (getComputedStyle(block).position === "static") block.style.position = "relative";
+      block.insertBefore(head, block.firstChild);
+
+      var walker = document.createTreeWalker(block, NodeFilter.SHOW_ELEMENT, {
+        acceptNode: function (el) {
+          if (SKIP[el.tagName.toUpperCase()]) return NodeFilter.FILTER_REJECT;
+          if (el.classList.contains("tl-badge")) return NodeFilter.FILTER_REJECT;
+          if (el !== block && el.hasAttribute("data-text-block")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      if (db) return;
+      var targets = [];
+      for (var el = walker.currentNode; el; el = walker.nextNode()) {
+        var isField = (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && (el.placeholder || (el.type === "submit" && el.value));
+        if (isField || (hasOwnText(el) && el.textContent.trim().length > 1)) targets.push(el);
+      }
+      targets.forEach(function (el) {
+        n += 1;
+        var b = badge(name + "-" + n, db);
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.parentNode.insertBefore(b, el);
+        else el.insertBefore(b, el.firstChild);
+      });
+    });
+
+    var meta = document.getElementById("tl-meta");
+    if (meta) {
+      var d = document.querySelector('meta[name="description"]');
+      meta.innerHTML = "";
+      [["СТРАНИЦА-ЗАГОЛОВОК-ВКЛАДКИ", document.title], ["СТРАНИЦА-ОПИСАНИЕ-ДЛЯ-ПОИСКА", d ? d.content : ""]].forEach(function (p) {
+        var row = document.createElement("div");
+        row.appendChild(badge(p[0], false));
+        row.appendChild(document.createTextNode(p[1]));
+        meta.appendChild(row);
+      });
+    }
+  }
+
+  function applyState() {
+    var off = false;
+    try { off = localStorage.getItem("tl-off") === "1"; } catch (e) {}
+    document.documentElement.classList.toggle("tl-off", off);
+    var t = document.getElementById("tl-toggle");
+    if (t) t.textContent = off ? "Метки: выкл" : "Метки: вкл";
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "tl-toggle") {
+      var off = !document.documentElement.classList.contains("tl-off");
+      try { localStorage.setItem("tl-off", off ? "1" : "0"); } catch (err) {}
+      applyState(); return;
+    }
+    var b = e.target.closest && e.target.closest(".tl-badge");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var code = b.textContent.split(" — ")[0];
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+    b.classList.add("tl-copied");
+    setTimeout(function () { b.classList.remove("tl-copied"); }, 800);
+  }, true);
+
+  function run() { label(); applyState(); }
+  document.addEventListener("turbo:load", run);
+  if (document.readyState !== "loading") run(); else document.addEventListener("DOMContentLoaded", run);
+})();
+</script>

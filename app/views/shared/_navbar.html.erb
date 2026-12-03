@@ -1,4 +1,4 @@
-<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm" data-controller="mobile-menu">
+<nav data-text-block="ШАПКА" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm" data-controller="mobile-menu">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
@@ -36,7 +36,7 @@
     </div>
 
     <!-- Mobile menu -->
-    <div data-mobile-menu-target="menu" class="hidden md:hidden border-t border-gray-100 py-4 space-y-2">
+    <div data-text-block="ШАПКА-МОБ-МЕНЮ" data-mobile-menu-target="menu" class="hidden md:hidden border-t border-gray-100 py-4 space-y-2">
       <%= link_to "Главная", root_path, class: "block px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary-600 font-medium transition-colors" %>
       <%= link_to "Услуги", current_page?(root_path) ? "#services" : services_page_path, class: "block px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary-600 font-medium transition-colors" %>
       <%= link_to "О нас", about_path, class: "block px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary-600 font-medium transition-colors" %>

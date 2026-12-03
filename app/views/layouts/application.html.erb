@@ -24,5 +24,8 @@
     </main>
 
     <%= render "shared/footer" %>
+
+    <%# ВРЕМЕННО: метки текстов для редактора %>
+    <%= render "shared/text_labels" if ENV["SHOW_TEXT_LABELS"].present? %>
   </body>
 </html>
